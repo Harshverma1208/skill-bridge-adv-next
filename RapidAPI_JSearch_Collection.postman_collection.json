@@ -1,0 +1,318 @@
+{
+  "info": {
+    "name": "RapidAPI JSearch - Skill Bridge Integration",
+    "description": "Postman collection for testing RapidAPI JSearch integration via Supabase Edge Functions",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "supabase_url",
+      "value": "https://your-project.supabase.co",
+      "type": "string"
+    },
+    {
+      "key": "supabase_anon_key",
+      "value": "your_anon_key_here",
+      "type": "string"
+    },
+    {
+      "key": "rapidapi_key",
+      "value": "your_rapidapi_key_here",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Supabase Edge Function - Job Search",
+      "item": [
+        {
+          "name": "Search Jobs - Basic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_anon_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"search\",\n  \"query\": \"software engineer\",\n  \"page\": 1,\n  \"num_pages\": 1,\n  \"country\": \"us\",\n  \"date_posted\": \"month\"\n}"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/functions/v1/jsearch-jobs",
+              "host": ["{{supabase_url}}"],
+              "path": ["functions", "v1", "jsearch-jobs"]
+            }
+          }
+        },
+        {
+          "name": "Search Jobs - Remote Only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_anon_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"search\",\n  \"query\": \"frontend developer\",\n  \"page\": 1,\n  \"num_pages\": 1,\n  \"country\": \"us\",\n  \"remote_jobs_only\": true,\n  \"date_posted\": \"week\"\n}"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/functions/v1/jsearch-jobs",
+              "host": ["{{supabase_url}}"],
+              "path": ["functions", "v1", "jsearch-jobs"]
+            }
+          }
+        },
+        {
+          "name": "Search Jobs - Entry Level",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_anon_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"search\",\n  \"query\": \"data analyst\",\n  \"page\": 1,\n  \"num_pages\": 1,\n  \"country\": \"us\",\n  \"job_requirements\": \"no_experience\",\n  \"date_posted\": \"month\"\n}"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/functions/v1/jsearch-jobs",
+              "host": ["{{supabase_url}}"],
+              "path": ["functions", "v1", "jsearch-jobs"]
+            }
+          }
+        },
+        {
+          "name": "Get Job Details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_anon_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"details\",\n  \"job_id\": \"paste_job_id_here\",\n  \"extended_publisher_details\": true\n}"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/functions/v1/jsearch-jobs",
+              "host": ["{{supabase_url}}"],
+              "path": ["functions", "v1", "jsearch-jobs"]
+            }
+          }
+        },
+        {
+          "name": "Get Salary Estimates",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_anon_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"salary\",\n  \"job_title\": \"Software Engineer\",\n  \"location\": \"San Francisco, CA\",\n  \"radius\": 100\n}"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/functions/v1/jsearch-jobs",
+              "host": ["{{supabase_url}}"],
+              "path": ["functions", "v1", "jsearch-jobs"]
+            }
+          }
+        },
+        {
+          "name": "Search Jobs - Refresh Cache",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_anon_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"search\",\n  \"query\": \"python developer\",\n  \"page\": 1,\n  \"num_pages\": 1,\n  \"country\": \"us\",\n  \"refreshCache\": true\n}"
+            },
+            "url": {
+              "raw": "{{supabase_url}}/functions/v1/jsearch-jobs",
+              "host": ["{{supabase_url}}"],
+              "path": ["functions", "v1", "jsearch-jobs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Direct RapidAPI Calls (For Testing)",
+      "item": [
+        {
+          "name": "RapidAPI - Job Search",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-rapidapi-host",
+                "value": "jsearch.p.rapidapi.com",
+                "type": "text"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{rapidapi_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://jsearch.p.rapidapi.com/search?query=developer%20jobs%20in%20chicago&page=1&num_pages=1&country=us&date_posted=all",
+              "protocol": "https",
+              "host": ["jsearch", "p", "rapidapi", "com"],
+              "path": ["search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "developer%20jobs%20in%20chicago"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "num_pages",
+                  "value": "1"
+                },
+                {
+                  "key": "country",
+                  "value": "us"
+                },
+                {
+                  "key": "date_posted",
+                  "value": "all"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "RapidAPI - Job Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-rapidapi-host",
+                "value": "jsearch.p.rapidapi.com",
+                "type": "text"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{rapidapi_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://jsearch.p.rapidapi.com/job-details?job_id=paste_job_id_here&extended_publisher_details=false",
+              "protocol": "https",
+              "host": ["jsearch", "p", "rapidapi", "com"],
+              "path": ["job-details"],
+              "query": [
+                {
+                  "key": "job_id",
+                  "value": "paste_job_id_here"
+                },
+                {
+                  "key": "extended_publisher_details",
+                  "value": "false"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "RapidAPI - Estimated Salary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-rapidapi-host",
+                "value": "jsearch.p.rapidapi.com",
+                "type": "text"
+              },
+              {
+                "key": "x-rapidapi-key",
+                "value": "{{rapidapi_key}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://jsearch.p.rapidapi.com/estimated-salary?job_title=Software%20Engineer&location=San%20Francisco%2C%20CA&radius=100",
+              "protocol": "https",
+              "host": ["jsearch", "p", "rapidapi", "com"],
+              "path": ["estimated-salary"],
+              "query": [
+                {
+                  "key": "job_title",
+                  "value": "Software%20Engineer"
+                },
+                {
+                  "key": "location",
+                  "value": "San%20Francisco%2C%20CA"
+                },
+                {
+                  "key": "radius",
+                  "value": "100"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
+

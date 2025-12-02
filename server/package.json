@@ -1,0 +1,30 @@
+{
+  "name": "skill-bridge-backend",
+  "version": "1.0.0",
+  "description": "Express backend for JSearch API integration",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node test-api.js",
+    "test:resume": "node test-resume-upload.js"
+  },
+  "keywords": [
+    "express",
+    "jsearch",
+    "api",
+    "backend"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.7.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mammoth": "^1.11.0",
+    "multer": "^2.0.2",
+    "pdf-parse": "^2.4.5"
+  }
+}
